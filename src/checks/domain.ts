@@ -1,4 +1,4 @@
-import { resolve4, resolve6, resolveMx } from "dns/promises";
+import { resolve4, resolve6, resolveMx } from "../infra/dnsOverHttps";
 import { cached } from "../infra/dnsCache";
 
 function isProbablyResolvableDomain(domain: string): boolean {

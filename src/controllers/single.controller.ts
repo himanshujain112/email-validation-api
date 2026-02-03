@@ -1,29 +1,53 @@
-import type { Request, Response } from "express";
 import { validateEmail } from "../engine/validator";
 import { buildErrorResponse } from "../utils/errorResponse";
 import { Reason } from "../types/reasons";
 
-export async function singleValidateController(req: Request, res: Response) {
-	const email =
-		typeof req.query.email === "string"
-			? req.query.email.trim()
-			: undefined;
+export async function singleValidateController(
+	request: Request,
+	corsHeaders: Record<string, string>,
+): Promise<Response> {
+	const url = new URL(request.url);
+	const email = url.searchParams.get("email")?.trim();
 
 	if (!email) {
-		return res.status(400).json({
-			error: "Missing required query param: email",
-		});
+		return new Response(
+			JSON.stringify({
+				error: "Missing required query param: email",
+			}),
+			{
+				status: 400,
+				headers: {
+					"Content-Type": "application/json",
+					...corsHeaders,
+				},
+			},
+		);
 	}
 
 	try {
 		const result = await validateEmail(email, {
-			mx: req.query.mx !== "false",
-			suggest: req.query.suggest !== "false",
+			mx: url.searchParams.get("mx") !== "false",
+			suggest: url.searchParams.get("suggest") !== "false",
 		});
 
-		return res.json(result);
+		return new Response(JSON.stringify(result), {
+			status: 200,
+			headers: {
+				"Content-Type": "application/json",
+				...corsHeaders,
+			},
+		});
 	} catch (err) {
 		console.error("[singleValidate]", err);
-		return res.status(500).json(buildErrorResponse(email, Reason.UNKNOWN));
+		return new Response(
+			JSON.stringify(buildErrorResponse(email, Reason.UNKNOWN)),
+			{
+				status: 500,
+				headers: {
+					"Content-Type": "application/json",
+					...corsHeaders,
+				},
+			},
+		);
 	}
 }

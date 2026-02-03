@@ -1,4 +1,4 @@
-import { resolveMx, resolve4, resolve6 } from "dns/promises";
+import { resolveMx, resolve4, resolve6 } from "../infra/dnsOverHttps";
 import { cached } from "../infra/dnsCache";
 import { SUSPICIOUS_MX_KEYWORDS } from "../data/suspiciousMx";
 

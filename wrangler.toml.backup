@@ -1,0 +1,25 @@
+name = "email-validator"
+main = "src/worker.ts"
+compatibility_date = "2024-01-01"
+
+# Compatibility flags for modern features
+compatibility_flags = ["nodejs_compat"]
+
+# Environment-specific variables
+[vars]
+ENVIRONMENT = "production"
+STRICT_RAPIDAPI_AUTH = "true"        # Reject non-RapidAPI requests
+RAPIDAPI_IP_WHITELIST = "true"       # Only allow RapidAPI IPs
+
+# RapidAPI Proxy Secret is set via: wrangler secret put RAPIDAPI_PROXY_SECRET
+# Already set: 59478320-00dc-11f1-8bb3-8124039e2126 (encrypted in Cloudflare)
+
+# Development settings (security disabled for local testing)
+[env.dev]
+vars = { ENVIRONMENT = "development", STRICT_RAPIDAPI_AUTH = "false", RAPIDAPI_IP_WHITELIST = "false" }
+
+# Optional: KV namespace for caching (if you want to add later)
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "your-kv-namespace-id"
+# preview_id = "your-preview-kv-namespace-id"
